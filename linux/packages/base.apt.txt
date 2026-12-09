@@ -1,0 +1,14 @@
+# Base de desarrollo para Parrot 7. Un paquete por linea.
+# Las versiones se resuelven desde APT; este manifiesto no es un lockfile.
+build-essential
+ca-certificates
+curl
+git
+gnupg
+jq
+openssh-client
+pkg-config
+python3
+python3-venv
+ripgrep
+shellcheck
