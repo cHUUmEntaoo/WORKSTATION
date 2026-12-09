@@ -127,6 +127,8 @@ if have npm; then
   # npm puede cargar configuración y escribir registros: no se ejecuta.
   npm_version=''
   if [[ "$(command -v npm)" == /usr/bin/npm ]] && have dpkg-query; then
+    # dpkg-query requires a literal format expression.
+    # shellcheck disable=SC2016
     npm_version=$(bounded dpkg-query -W '-f=${Version}' npm) || npm_version=''
   fi
   printf 'npm: presente; paquete del sistema: %s (npm no ejecutado)\n' "${npm_version:-versión no consultada}"
