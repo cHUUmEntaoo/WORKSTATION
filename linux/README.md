@@ -6,9 +6,9 @@ Parrot OS será el sistema principal para desarrollo, arquitectura, bases de dat
 Este directorio contiene la receta del entorno dentro de WORKSTATION.
 El primer objetivo es conocer el equipo y preparar una base verificable.
 
-**Estado:** código preparado; pendiente de ejecutar el diagnóstico y validar la instalación en el Parrot real.
-El usuario confirmó que Parrot ya está instalado directamente en su computadora.
-Los scripts se han comprobado en un entorno Linux separado; eso no equivale a haber configurado el equipo del usuario.
+**Estado:** primer diagnóstico completado en una instalación nativa de Parrot 7.
+La actualización del sistema y la aplicación del instalador base siguen pendientes de validación.
+Las comprobaciones automatizadas del código se ejecutaron en un entorno Linux separado; la salida privada del diagnóstico no se publica.
 
 ## Primer paso: diagnóstico
 
@@ -28,7 +28,12 @@ El indicador de AppArmor no certifica que todos sus perfiles estén en modo efec
 La presencia de UFW o nftables tampoco acredita reglas de firewall activas.
 El cifrado, los respaldos y la exposición real de servicios se revisarán en pasos posteriores.
 
-## Segundo paso: ver el plan de la base
+## Segundo paso: preparar la actualización del sistema
+
+Sigue la [comprobación de paquetes, repositorios y dependencias](docs/PREPARAR-ACTUALIZACION.md).
+Esta fase permite revisar APT y simular su transacción antes de actualizar el sistema.
+
+## Tercer paso: ver el plan de la base
 
 ```bash
 bash linux/scripts/install-base.sh --plan
